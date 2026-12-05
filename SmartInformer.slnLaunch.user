@@ -1,0 +1,15 @@
+[
+  {
+    "Name": "Новый профиль",
+    "Projects": [
+      {
+        "Path": "Informer.App\\Informer.App.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "Informer.PcAgent\\Informer.PcAgent.csproj",
+        "Action": "Start"
+      }
+    ]
+  }
+]

@@ -2,6 +2,7 @@
 using Informer.Core.Models;
 using Informer.Core.Services;
 using Informer.Providers.Weather;
+using Informer.Providers.Telemetry;
 
 const double Latitude = 58.01; //Широта Перми
 const double Longitude = 56.25; //Долгота Перми
@@ -10,25 +11,8 @@ var state = new AppState
 {
     CityName = "Пермь",
     Weather = new WeatherData { ConditionText = "Загрузка..."},
-    //{
-    //    Temperature = -5.4,
-    //    ApparentTemperature = -9.1,
-    //    WindSpeed = 3.5,
-    //    Humidity = 84,
-    //    PressureMmHg = 754,
-    //    ConditionText = "Небольшой снег",
-    //    IsOnline = true
-    //},
+
     PcStats = new PcMetrics()
-    //{
-    //    CpuLoadPercent = 28,
-    //    CpuTempCelsius = 52,
-    //    GpuLoadPercent = 64,
-    //    GpuTempCelsius = 61,
-    //    RamUsedGb = 12.4f,
-    //    RamTotalGb = 32.0f,
-    //    LastReceived = DateTime.Now
-    //}
 };
 
 var weatherProvider = new OpenMeteoProvider();
@@ -51,6 +35,12 @@ async Task RefreshWeatherAsync()
     }
     display.Render(state);
 }
+
+var pcReceiver = new UdpPcMetricsReceiver(port: 5005);
+_ = pcReceiver.StartListeningAsync(metrics =>
+{
+    state.PcStats = metrics;
+}, cts.Token);
 
 input.ActionTriggered += action =>
 {
