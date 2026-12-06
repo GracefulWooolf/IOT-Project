@@ -4,7 +4,7 @@ using System.Text.Json;
 using Informer.Core.Models;
 using LibreHardwareMonitor.Hardware;
 
-const string TargetIp = "127.0.0.1"; //Поменять на 192.168.56.101 когда перекину на VirtualBox
+const string TargetIp = "192.168,56.101";
 const int TargetPort = 5005;
 
 var computer = new Computer
